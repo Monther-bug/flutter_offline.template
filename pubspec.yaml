@@ -1,0 +1,28 @@
+name: flutter_offline_template
+description: "A strictly offline Flutter project template."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.1
+
+# WARNING: DO NOT ADD PACKAGES THAT REQUIRE RUNTIME INTERNET ACCESS
+# Examples to avoid: firebase_core, google_fonts (unless downloaded locally), url_launcher (if used for external links)
+# This project is designed to run completely offline after the initial build.
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # cupertino_icons: ^1.0.8 # Optional: Commented out to keep it minimal, re-enable if needed.
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  # uses-material-design: true
+
+  # Local assets setup for offline images
+  assets:
+    # - assets/images/  # Create this directory and put your images here
