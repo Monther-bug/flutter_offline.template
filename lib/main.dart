@@ -17,7 +17,6 @@ class OfflineApp extends StatelessWidget {
         useMaterial3: true,
         fontFamily: 'Arial',
         fontFamilyFallback: const ['sans-serif'],
-        // Manually define TextTheme to avoid any hidden Roboto defaults in Typography class
         textTheme: const TextTheme(
           displayLarge: TextStyle(fontFamily: 'Arial'),
           displayMedium: TextStyle(fontFamily: 'Arial'),

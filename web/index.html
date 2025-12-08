@@ -22,35 +22,28 @@
 </head>
 <body>
   <script src="flutter.js" defer></script>
-  <script>
-    window.addEventListener('load', function(ev) {
-      console.log("Page loaded, waiting for Flutter loader...");
-      
-      // Wait a tick to ensure _flutter is defined
-      setTimeout(function() {
-        if (!window._flutter) {
-          console.error("Flutter loader not found!");
-          return;
-        }
+<div id="loading-status" style="font-family: monospace; padding: 20px; font-size: 16px;">
+    Loading stuck? Check console.<br>
+    Status: <span id="status-text">Waiting for window load...</span>
+  </div>
 
-        console.log("Flutter loader found. Loading entrypoint...");
-        
-        _flutter.loader.load({
-          onEntrypointLoaded: function(engineInitializer) {
-            console.log("Entrypoint loaded. Initializing engine (HTML renderer)...");
-            
-            engineInitializer.initializeEngine({
-              renderer: "html"
-            }).then(function(appRunner) {
-              console.log("Engine initialized. Running app...");
-              appRunner.runApp();
-            }).catch(function(e) {
-              console.error("Engine initialization failed:", e);
-            });
-          }
-        });
-      }, 100);
-    });
+  <!-- <script src="flutter.js" defer></script> -->
+  <script src="flutter_bootstrap.js" async></script>
+  <!-- 
+  <script>
+    function updateStatus(msg) {
+    // ...
+    }
+    // ...
+  </script> 
+  -->
+  <script>
+     // Keep basic error logging just in case
+     window.addEventListener('error', function(event) {
+       console.error("Global error:", event.error || event.message);
+       var msg = event.error || event.message;
+       document.getElementById('loading-status').innerHTML += '<div style="color:red; border-top:1px solid #ccc; margin-top:10px;">' + msg + '</div>';
+     });
   </script>
 </body>
 </html>
